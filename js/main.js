@@ -345,6 +345,26 @@
       input.addEventListener('input', () => input.classList.remove('is-invalid'));
     });
 
+    /* ---- form submission: honest states only --------------------------------
+       endpoint ""            -> demo mode (says so, never fakes success)
+       endpoint configured    -> POST; loading / success / error states.
+       Kinds: "formspree" (FormData + Accept json), "json" (JSON body),
+       "auto" detects from the URL. See docs/FORM-ENDPOINTS.md.             */
+    const contactConfig = (window.SITE_CONFIG && window.SITE_CONFIG.contact) || {};
+    const endpoint = (contactConfig.endpoint || '').trim();
+    const endpointKind = (contactConfig.endpointKind || 'auto').toLowerCase();
+    const successMessage = contactConfig.successMessage || 'Sent — we will reply within one working day.';
+    const errorMessage = contactConfig.errorMessage || 'Something went wrong — please try again, or email us directly.';
+    const contactEmail = (contactConfig.email || '').trim();
+    const labelEl = submitBtn.querySelector('.tech-btn__label');
+    const defaultLabel = labelEl ? labelEl.textContent : 'Send inquiry';
+
+    function setStatus(text, kind) {
+      statusEl.textContent = text;
+      statusEl.classList.remove('is-error');
+      if (kind === 'error') statusEl.classList.add('is-error');
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const honey = form.querySelector('.hp-field');
@@ -352,28 +372,74 @@
       const email = form.querySelector('#email');
       const message = form.querySelector('#message');
 
-      if (honey && honey.value) {
-        statusEl.textContent = 'Sent — we will reply within one working day.';
-        statusEl.classList.remove('is-error');
-        return;
-      }
+      if (honey && honey.value) { setStatus(successMessage); return; }
 
       const problems = [];
       if (name.value.trim().length < 2) { name.classList.add('is-invalid'); problems.push('your name'); }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.classList.add('is-invalid'); problems.push('a valid email'); }
       if (message.value.trim().length < 4) { message.classList.add('is-invalid'); problems.push('a few words about the project'); }
-
       if (problems.length) {
-        statusEl.textContent = 'Please add ' + problems.join(', ') + '.';
-        statusEl.classList.add('is-error');
+        setStatus('Please add ' + problems.join(', ') + '.', 'error');
         return;
       }
 
-      statusEl.textContent = 'Sent — we will reply within one working day.';
-      statusEl.classList.remove('is-error');
+      if (!endpoint) {
+        setStatus('Demo mode: no form endpoint configured. Set contact.endpoint in js/config.js — see docs/FORM-ENDPOINTS.md.', 'error');
+        return;
+      }
+
+      const chipRows = form.querySelectorAll('.chip-row');
+      const service = chipRows[0] ? chipRows[0].querySelector('.chip.is-checked') : null;
+      const budget = chipRows[1] ? chipRows[1].querySelector('.chip.is-checked') : null;
+
       submitBtn.disabled = true;
-      form.reset();
-      setTimeout(() => { submitBtn.disabled = false; }, 4000);
+      if (labelEl) labelEl.textContent = 'Sending…';
+      setStatus('Sending your message…');
+
+      const isFormspree = endpointKind === 'formspree' || (endpointKind === 'auto' && /formspree/i.test(endpoint));
+      const useJson = endpointKind === 'json' || (endpointKind === 'auto' && !isFormspree);
+
+      let request;
+      if (useJson) {
+        request = fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: name.value.trim(),
+            email: email.value.trim(),
+            message: message.value.trim(),
+            service: service ? service.textContent.trim() : '',
+            budget: budget ? budget.textContent.trim() : ''
+          })
+        });
+      } else {
+        const data = new FormData();
+        data.append('name', name.value.trim());
+        data.append('email', email.value.trim());
+        data.append('message', message.value.trim());
+        if (service) data.append('service', service.textContent.trim());
+        if (budget) data.append('budget', budget.textContent.trim());
+        request = fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+      }
+
+      request.then((response) => {
+        if (response.ok) {
+          setStatus(successMessage);
+          form.reset();
+          form.querySelectorAll('.chip').forEach((chip) => {
+            chip.setAttribute('aria-checked', 'false');
+            chip.classList.remove('is-checked');
+          });
+        } else {
+          setStatus(errorMessage + ' (error ' + response.status + ')', 'error');
+        }
+      }).catch(() => {
+        const mailHint = contactEmail ? ' You can also write to ' + contactEmail + '.' : '';
+        setStatus('Network error — please try again.' + mailHint, 'error');
+      }).finally(() => {
+        submitBtn.disabled = false;
+        if (labelEl) labelEl.textContent = defaultLabel;
+      });
     });
   }
 

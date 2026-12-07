@@ -14,11 +14,11 @@
   --destructive: oklch(70% .19 22);
   --border: oklch(100% 0 0 / .1);
   --input: oklch(100% 0 0 / .14);
-  --ring: oklch(70% .22 302);
+  --ring: var(--primary);
   --chart-2: oklch(86% .14 200);
   --red: #ff2d4a;
   --paper: oklch(96% .005 285);
-  --ember: oklch(68% .22 18);
+  --ember: var(--red);
   --sphere-hi: oklch(95% 0 0);
   --sphere-mid: oklch(45% .02 285);
   --sphere-lo: oklch(15% .01 285);
@@ -371,6 +371,20 @@ html.js .work-card-badge { transform: translateY(.5rem); opacity: 0; }
 .to-top:hover { border-color: var(--primary); color: var(--primary); }
 .to-top svg { transition: transform .3s; }
 .to-top:hover svg { transform: translateY(-2px); }
+
+/* ---------- brand logo (config.brand.logoUrl) ---------- */
+.brand-logo { display: block; height: 1.75rem; width: auto; }
+
+/* ---------- contact email line (config.contact.email) ---------- */
+.contact-email { padding-top: 1.25rem; font-size: .875rem; color: var(--muted-foreground); }
+.contact-email a { color: var(--chart-2); }
+.contact-email a:hover { text-decoration: underline; }
+
+/* ---------- footer social links (config.social) ---------- */
+.footer-social { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; }
+.footer-social a { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); transition: color .3s; }
+.footer-social a:hover { color: var(--chart-2); }
+.footer-social a:focus-visible { color: var(--foreground); text-decoration: underline; }
 
 /* ---------- cursor follower ---------- */
 .cursor-follower { position: fixed; inset: 0; z-index: 60; pointer-events: none; }

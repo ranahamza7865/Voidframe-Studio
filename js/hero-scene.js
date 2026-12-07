@@ -29,6 +29,12 @@
     return; /* Three.js missing or elements absent: the CSS sphere fallback stays. */
   }
 
+  /* Ring and light colors follow the configured palette (css/styles.css
+     tokens, which js/site.js sets from js/config.js). */
+  let PURPLE = '#b66cff';
+  let CYAN = '#5ee8ff';
+  let RED = '#ff2d4a';
+
   try {
     initScene(window.THREE);
   } catch (err) {
@@ -36,9 +42,9 @@
   }
 
   function initScene(THREE) {
-    const PURPLE = '#b66cff';
-    const CYAN = '#5ee8ff';
-    const RED = '#ff2d4a';
+    PURPLE = cssVarColor('--primary', PURPLE);
+    CYAN = cssVarColor('--chart-2', CYAN);
+    RED = cssVarColor('--red', RED);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const motion = reduceMotion ? 0 : 1;
 
@@ -224,13 +230,32 @@
     envScene.background = new THREE.Color('#14121c');
     envScene.add(lightformer('rect', '#ffffff', 2.5, [0, 5, -3], [12, 2, 1]));
     envScene.add(lightformer('rect', '#ffffff', 1.2, [0, -5, -2], [12, 3, 1], { x: Math.PI / 2 }));
-    envScene.add(lightformer('rect', '#b66cff', 3, [5, 1, 0], [10, 6, 1], { y: -Math.PI / 2 }));
-    envScene.add(lightformer('rect', '#5ee8ff', 2.5, [-5, -1, 0], [10, 5, 1], { y: Math.PI / 2 }));
+    envScene.add(lightformer('rect', PURPLE, 3, [5, 1, 0], [10, 6, 1], { y: -Math.PI / 2 }));
+    envScene.add(lightformer('rect', CYAN, 2.5, [-5, -1, 0], [10, 5, 1], { y: Math.PI / 2 }));
     envScene.add(lightformer('rect', '#c9c3e6', 1.5, [0, 0, -6], [14, 8, 1]));
     envScene.add(lightformer('ring', '#ffffff', 1.5, [-2, 2, 5], [1.5, 1.5, 1.5]));
     const target = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
     const cubeCamera = new THREE.CubeCamera(0.1, 1000, target);
     cubeCamera.update(renderer, envScene);
     return target.texture;
+  }
+
+  /* Reads a CSS custom property and normalizes it to an rgb() string that
+     THREE.Color understands (handles oklch()/hex/rgb via the browser). */
+  function cssVarColor(name, fallback) {
+    try {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      if (!raw) return fallback;
+      const probe = document.createElement('span');
+      probe.style.color = raw;
+      document.body.appendChild(probe);
+      const normalized = getComputedStyle(probe).color;
+      document.body.removeChild(probe);
+      const match = normalized.match(/(\d+\.?\d*),\s*(\d+\.?\d*),\s*(\d+\.?\d*)/);
+      if (!match) return fallback;
+      return 'rgb(' + Math.round(parseFloat(match[1])) + ',' + Math.round(parseFloat(match[2])) + ',' + Math.round(parseFloat(match[3])) + ')';
+    } catch (err) {
+      return fallback;
+    }
   }
 })();
