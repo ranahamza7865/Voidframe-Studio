@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voidframe Studio: digital experiences beyond imagination</title>
+  <meta name="description" content="A creative technology studio for websites, marketplace stores, video and motion." />
+  <meta name="theme-color" content="#0b0a10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a10'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23a855f7' transform='rotate(45 16 16)'/%3E%3C/svg%3E" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Google Fonts: the reference site's exact three families (Unbounded display, Instrument Sans body, JetBrains Mono labels), loaded as a stylesheet link, nothing installed. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="js/hero-scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#top" class="wordmark">Voidframe<span class="wordmark-dim"> studio</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="main-nav-list">
+          <li><a class="nav-link" href="#services">Services<span class="nav-underline" aria-hidden="true"></span></a></li>
+          <li><a class="nav-link" href="#about">About<span class="nav-underline" aria-hidden="true"></span></a></li>
+          <li><a class="nav-link" href="#work">Work<span class="nav-underline" aria-hidden="true"></span></a></li>
+          <li><a class="nav-link" href="#process">Process<span class="nav-underline" aria-hidden="true"></span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="#contact" class="tech-btn tech-btn--primary header-cta">
+          <span class="tech-btn__sweep" aria-hidden="true"></span>
+          <span class="tech-btn__shine" aria-hidden="true"></span>
+          <span class="tech-btn__dot" aria-hidden="true"></span>
+          Start a project
+        </a>
+        <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sheet" id="menu-sheet" hidden>
+    <div class="sheet-overlay" id="menu-overlay" aria-hidden="true"></div>
+    <aside class="sheet-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="sheet-head">
+        <span class="wordmark">Voidframe<span class="wordmark-dim"> studio</span></span>
+        <button type="button" class="menu-btn" id="menu-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="sheet-nav">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="tech-btn tech-btn--primary sheet-cta">
+        <span class="tech-btn__sweep" aria-hidden="true"></span>
+        <span class="tech-btn__shine" aria-hidden="true"></span>
+        <span class="tech-btn__dot" aria-hidden="true"></span>
+        Start a project
+      </a>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero">
+      <div class="hero-scene" id="hero-scene" aria-hidden="true">
+        <div class="hero-sphere"></div>
+        <canvas class="hero-canvas" id="hero-canvas"></canvas>
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hud hud-top" aria-hidden="true">
+        <p><span class="hud-cyan">&#9679;</span> render &middot; live</p>
+        <p>obj &middot; chrome_sphere</p>
+        <p>rings &middot; <span class="hud-purple">01</span> <span class="hud-cyan">02</span> <span class="hud-red">03</span></p>
+      </div>
+      <div class="hud hud-bottom" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scroll-track"><span class="scroll-dot"></span></span>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-badge">
+            <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
+            Creative Services by Rana Hamza
+          </p>
+          <h1 class="hero-title">
+            <span class="hero-line" style="--hd:.10s">WE CREATE</span>
+            <span class="hero-line hero-line--gradient" style="--hd:.22s">DIGITAL EXPERIENCES</span>
+            <span class="hero-line" style="--hd:.34s">BEYOND IMAGINATION.</span>
+          </h1>
+          <p class="hero-sub">Your vision deserves more than an ordinary website. We combine creative technology, powerful design, and digital strategy to build experiences that attract and convert.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="tech-btn tech-btn--primary">
+              <span class="tech-btn__sweep" aria-hidden="true"></span>
+              <span class="tech-btn__shine" aria-hidden="true"></span>
+              <span class="tech-btn__dot" aria-hidden="true"></span>
+              Start your project
+            </a>
+            <a href="#work" class="tech-btn tech-btn--ghost">
+              <span class="tech-btn__fill" aria-hidden="true"></span>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+              <span class="tech-btn__frame" aria-hidden="true"></span>
+              Explore our work
+              <svg class="tech-btn__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE 1 ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-word">Websites</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">AI design</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">eBay</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Etsy</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">E-commerce SEO</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Listings</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Video</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Motion</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Marketing</span><span class="marquee-diamond"></span></span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-word">Websites</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">AI design</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">eBay</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Etsy</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">E-commerce SEO</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Listings</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Video</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Motion</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Marketing</span><span class="marquee-diamond"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="section services">
+      <div class="container">
+        <div class="services-layout">
+          <div>
+            <div class="section-head" data-headline>
+              <span class="section-head-num">[01]</span>
+              <span class="section-head-line" aria-hidden="true"></span>
+              <span>Services</span>
+            </div>
+            <div class="rv" data-rv>
+              <h2 class="h2">Nine ways we move your brand forward.</h2>
+              <p class="section-sub">One studio for the site, the store and the content that sells it.</p>
+            </div>
+            <ol class="services-list" id="services-list">
+              <li class="service-row is-active" data-index="0" data-image="assets/img/chrono-storefront.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">01</span>
+                  <span class="service-row-title">Website development</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Fast, hand-built sites with clean code, a CMS you can actually use and room to grow.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="1" data-image="assets/img/ledger-mobile-site.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">02</span>
+                  <span class="service-row-title">AI website design</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">AI-assisted concepts, copy and layouts, refined by designers until they feel like you.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="2" data-image="assets/img/sole-archive.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">03</span>
+                  <span class="service-row-title">eBay store management</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Listings, pricing, promotions and messages handled day to day, so the store keeps moving.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="3" data-image="assets/img/kiln-listing-set.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">04</span>
+                  <span class="service-row-title">Etsy store management</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Shop setup, sections, photography direction and the small details buyers notice.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="4" data-image="assets/img/ledger-mobile-site.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">05</span>
+                  <span class="service-row-title">E-commerce SEO</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Technical fixes, category structure and search-friendly content for your storefront.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="5" data-image="assets/img/kiln-listing-set.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">06</span>
+                  <span class="service-row-title">Product listing optimization</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Titles, attributes, images and descriptions rewritten to be found and to convert.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="6" data-image="assets/img/cutroom-reel.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">07</span>
+                  <span class="service-row-title">Video editing</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Ads, reels, product films and long-form edits, cut, graded and mixed.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="7" data-image="assets/img/liquid-chrome-loop.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">08</span>
+                  <span class="service-row-title">Motion graphics</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Logo animations, explainers and 3D loops that give your brand a pulse.</span>
+                </a>
+              </li>
+              <li class="service-row" data-index="8" data-image="assets/img/chrono-storefront.jpg">
+                <a href="#contact" class="service-row-link">
+                  <span class="service-row-bg" aria-hidden="true"></span>
+                  <span class="service-row-num">09</span>
+                  <span class="service-row-title">Digital marketing</span>
+                  <svg class="service-row-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  <span class="service-row-desc">Paid social, email and campaign creative tied to the numbers you care about.</span>
+                </a>
+              </li>
+            </ol>
+          </div>
+          <div class="services-panel-col">
+            <div class="services-panel" id="services-panel">
+              <figure class="services-figure">
+                <img class="services-figure-img" src="assets/img/chrono-storefront.jpg" alt="" width="1600" height="2000" />
+                <span class="services-figure-frame" aria-hidden="true"></span>
+                <div class="services-counter">
+                  <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
+                  <span id="service-counter">01 / 09</span>
+                </div>
+                <figcaption class="services-caption" id="services-caption" data-rv style="--rv-d:.45s">
+                  <p class="services-caption-title" id="service-caption-title">Website development</p>
+                  <p class="services-caption-desc" id="service-caption-desc">Fast, hand-built sites with clean code, a CMS you can actually use and room to grow.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <div class="about-bg" aria-hidden="true">
+        <span class="about-orb about-orb--purple"></span>
+        <span class="about-orb about-orb--cyan"></span>
+        <span class="about-orb about-orb--red"></span>
+        <div class="about-floor">
+          <div class="about-floor-grid"></div>
+        </div>
+        <div class="about-orbit" id="about-orbit">
+          <span class="about-orbit-ring">
+            <span class="about-orbit-dot about-orbit-dot--cyan"></span>
+            <span class="about-orbit-dot about-orbit-dot--purple"></span>
+          </span>
+          <span class="about-orbit-dashed"></span>
+          <span class="about-orbit-glow"></span>
+        </div>
+        <p class="about-giant" id="about-giant">STUDIO &middot; STUDIO</p>
+        <span class="about-hairline about-hairline--top"></span>
+        <span class="about-hairline about-hairline--bottom"></span>
+      </div>
+      <div class="container">
+        <div class="section-head" data-headline>
+          <span class="section-head-num">[02]</span>
+          <span class="section-head-line" aria-hidden="true"></span>
+          <span>About the studio</span>
+        </div>
+        <p class="about-statement" id="about-statement">
+          <span class="word">We</span> <span class="word">are</span> <span class="word">a</span> <span class="word">small</span> <span class="word">studio</span> <span class="word">of</span> <span class="word">designers,</span> <span class="word">developers,</span> <span class="word">editors</span> <span class="word">and</span> <span class="word">marketplace</span> <span class="word">specialists.</span> <span class="word">One</span> <span class="word">team</span> <span class="word">for</span> <span class="word">the</span> <span class="word">website,</span> <span class="word">the</span> <span class="word">store</span> <span class="word">and</span> <span class="word">the</span> <span class="word">film</span> <span class="word">that</span> <span class="word">sells</span> <span class="word">it.</span>
+        </p>
+        <div class="about-cards">
+          <div class="about-card-col rv" data-rv>
+            <div class="about-card">
+              <div class="about-card-top">
+                <span class="about-card-num">01</span>
+                <span class="about-card-line" aria-hidden="true"></span>
+              </div>
+              <h3 class="about-card-title">Taste is a strategy.</h3>
+              <p class="about-card-desc">A page that looks considered earns the second look. We design every screen, frame and listing as if it is the first thing a customer will ever see from you.</p>
+            </div>
+          </div>
+          <div class="about-card-col about-card-col--mid rv" data-rv style="--rv-d:.12s">
+            <div class="about-card">
+              <div class="about-card-top">
+                <span class="about-card-num">02</span>
+                <span class="about-card-line" aria-hidden="true"></span>
+              </div>
+              <h3 class="about-card-title">Technology should disappear.</h3>
+              <p class="about-card-desc">3D, AI and motion are tools, not tricks. We use them where they make the story clearer and leave them out where they slow it down.</p>
+            </div>
+          </div>
+          <div class="about-card-col about-card-col--last rv" data-rv style="--rv-d:.24s">
+            <div class="about-card">
+              <div class="about-card-top">
+                <span class="about-card-num">03</span>
+                <span class="about-card-line" aria-hidden="true"></span>
+              </div>
+              <h3 class="about-card-title">Everything ships measured.</h3>
+              <p class="about-card-desc">Sites, stores and campaigns go live with tracking in place, so the next decision is based on what people actually did.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="section work">
+      <div class="work-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head" data-headline>
+          <span class="section-head-num">[03]</span>
+          <span class="section-head-line" aria-hidden="true"></span>
+          <span>Portfolio</span>
+        </div>
+        <div class="work-head">
+          <div class="rv" data-rv>
+            <h2 class="h2">Studio work</h2>
+            <p class="section-sub">Concept pieces that show how we approach each discipline. Client case studies are shared on request.</p>
+          </div>
+          <div class="work-filters" role="group" aria-label="Filter work" id="work-filters">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All<sup>6</sup></button>
+            <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web<sup>2</sup></button>
+            <button type="button" class="filter-chip" data-filter="commerce" aria-pressed="false">Commerce<sup>2</sup></button>
+            <button type="button" class="filter-chip" data-filter="video" aria-pressed="false">Video<sup>1</sup></button>
+            <button type="button" class="filter-chip" data-filter="motion" aria-pressed="false">Motion<sup>1</sup></button>
+          </div>
+        </div>
+        <ul class="work-grid" id="work-grid">
+          <li class="work-card" data-category="web" data-rv style="--rv-d:0s">
+            <button type="button" class="work-card-btn" aria-label="View Chrono storefront">
+              <span class="work-card-media">
+                <img src="assets/img/chrono-storefront.jpg" alt="Chrono storefront, website development concept" loading="lazy" width="1600" height="1200" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Web</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Chrono storefront</span>
+                  <span class="work-card-sub">Website development</span>
+                </span>
+                <span class="work-card-num">01</span>
+              </span>
+            </button>
+          </li>
+          <li class="work-card" data-category="commerce" data-rv style="--rv-d:.08s">
+            <button type="button" class="work-card-btn" aria-label="View Kiln listing set">
+              <span class="work-card-media">
+                <img src="assets/img/kiln-listing-set.jpg" alt="Kiln listing set, etsy store management concept" loading="lazy" width="1200" height="900" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Commerce</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Kiln listing set</span>
+                  <span class="work-card-sub">Etsy store management</span>
+                </span>
+                <span class="work-card-num">02</span>
+              </span>
+            </button>
+          </li>
+          <li class="work-card" data-category="motion" data-rv style="--rv-d:.16s">
+            <button type="button" class="work-card-btn" aria-label="View Liquid chrome loop">
+              <span class="work-card-media">
+                <img src="assets/img/liquid-chrome-loop.jpg" alt="Liquid chrome loop, motion graphics concept" loading="lazy" width="1200" height="900" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Motion</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Liquid chrome loop</span>
+                  <span class="work-card-sub">Motion graphics</span>
+                </span>
+                <span class="work-card-num">03</span>
+              </span>
+            </button>
+          </li>
+          <li class="work-card" data-category="video" data-rv style="--rv-d:.24s">
+            <button type="button" class="work-card-btn" aria-label="View Cutroom reel">
+              <span class="work-card-media">
+                <img src="assets/img/cutroom-reel.jpg" alt="Cutroom reel, video editing concept" loading="lazy" width="1600" height="1200" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Video</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Cutroom reel</span>
+                  <span class="work-card-sub">Video editing</span>
+                </span>
+                <span class="work-card-num">04</span>
+              </span>
+            </button>
+          </li>
+          <li class="work-card" data-category="commerce" data-rv style="--rv-d:.32s">
+            <button type="button" class="work-card-btn" aria-label="View Sole archive">
+              <span class="work-card-media">
+                <img src="assets/img/sole-archive.jpg" alt="Sole archive, ebay store management concept" loading="lazy" width="1200" height="900" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Commerce</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Sole archive</span>
+                  <span class="work-card-sub">eBay store management</span>
+                </span>
+                <span class="work-card-num">05</span>
+              </span>
+            </button>
+          </li>
+          <li class="work-card" data-category="web" data-rv style="--rv-d:.40s">
+            <button type="button" class="work-card-btn" aria-label="View Ledger mobile site">
+              <span class="work-card-media">
+                <img src="assets/img/ledger-mobile-site.jpg" alt="Ledger mobile site, ai website design concept" loading="lazy" width="1200" height="900" />
+                <span class="work-card-glow" aria-hidden="true"></span>
+                <span class="work-card-scan" aria-hidden="true"></span>
+                <span class="work-card-tag">Web</span>
+                <span class="work-card-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </span>
+              </span>
+              <span class="work-card-meta">
+                <span class="work-card-names">
+                  <span class="work-card-title">Ledger mobile site</span>
+                  <span class="work-card-sub">AI website design</span>
+                </span>
+                <span class="work-card-num">06</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE 2 ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-word">Design</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Build</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Launch</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Measure</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Grow</span><span class="marquee-diamond"></span></span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-word">Design</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Build</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Launch</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word marquee-word--stroke">Measure</span><span class="marquee-diamond"></span></span>
+          <span class="marquee-item"><span class="marquee-word">Grow</span><span class="marquee-diamond"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="section process">
+      <div class="container">
+        <div class="process-layout">
+          <div class="process-left">
+            <div class="section-head" data-headline>
+              <span class="section-head-num">[04]</span>
+              <span class="section-head-line" aria-hidden="true"></span>
+              <span>Process</span>
+            </div>
+            <h2 class="h2">From first call to launch, in four stages.</h2>
+            <p class="process-progress">Progress <span class="process-pct" id="process-pct">0%</span></p>
+          </div>
+          <ol class="timeline" id="timeline">
+            <span class="timeline-base" aria-hidden="true"></span>
+            <span class="timeline-fill" id="timeline-fill" aria-hidden="true"></span>
+            <li class="stage rv" data-rv-x>
+              <span class="stage-marker" aria-hidden="true"><span class="stage-marker-dot"></span></span>
+              <div class="stage-body">
+                <span class="stage-label">Stage 01</span>
+                <h3 class="stage-title">Discover</h3>
+                <p class="stage-desc">A call about your goals, audience and what is not working today. You leave with a clear scope and a fixed quote.</p>
+              </div>
+            </li>
+            <li class="stage rv" data-rv-x style="--rv-d:.1s">
+              <span class="stage-marker" aria-hidden="true"><span class="stage-marker-dot"></span></span>
+              <div class="stage-body">
+                <span class="stage-label">Stage 02</span>
+                <h3 class="stage-title">Design</h3>
+                <p class="stage-desc">Direction boards, then real screens, frames or listings. Two rounds of revisions are built in.</p>
+              </div>
+            </li>
+            <li class="stage rv" data-rv-x style="--rv-d:.2s">
+              <span class="stage-marker" aria-hidden="true"><span class="stage-marker-dot"></span></span>
+              <div class="stage-body">
+                <span class="stage-label">Stage 03</span>
+                <h3 class="stage-title">Build</h3>
+                <p class="stage-desc">We develop, edit or set up the store, sharing progress links as we go so nothing is a surprise.</p>
+              </div>
+            </li>
+            <li class="stage rv" data-rv-x style="--rv-d:.3s">
+              <span class="stage-marker" aria-hidden="true"><span class="stage-marker-dot"></span></span>
+              <div class="stage-body">
+                <span class="stage-label">Stage 04</span>
+                <h3 class="stage-title">Launch and grow</h3>
+                <p class="stage-desc">Go live, measure, refine. Ongoing care is available monthly for stores, campaigns and content.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <div class="section-head" data-headline>
+              <span class="section-head-num">[05]</span>
+              <span class="section-head-line" aria-hidden="true"></span>
+              <span>Contact</span>
+            </div>
+            <h2 class="h2 contact-title">Start your <span class="text-gradient">project.</span></h2>
+            <p class="section-sub contact-sub">Tell us what you are building. We reply within one working day with questions or a first estimate.<br><p style="border: 0cap;">Email us: ranahamza3660@gmail.com</p></p>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <span class="form-hairline" aria-hidden="true"></span>
+            <span class="form-orb" aria-hidden="true"></span>
+            <span class="form-corner form-corner--tl" aria-hidden="true"></span>
+            <span class="form-corner form-corner--br" aria-hidden="true"></span>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-grid">
+              <div>
+                <label for="name" class="field-label">Name</label>
+                <input id="name" name="name" type="text" class="field-input" placeholder="John Smith" autocomplete="name" />
+              </div>
+              <div>
+                <label for="email" class="field-label">Email</label>
+                <input id="email" name="email" type="email" class="field-input" placeholder="example@gmail.com" autocomplete="email" />
+              </div>
+            </div>
+            <fieldset class="chip-fieldset">
+              <legend class="field-label">What do you need?</legend>
+              <div class="chip-row" role="radiogroup" aria-label="What do you need?">
+                <button type="button" class="chip" role="radio" aria-checked="false">Website development</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">AI website design</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">eBay store management</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Etsy store management</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">E-commerce SEO</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Product listing optimization</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Video editing</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Motion graphics</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Digital marketing</button>
+              </div>
+            </fieldset>
+            <fieldset class="chip-fieldset">
+              <legend class="field-label">Budget</legend>
+              <div class="chip-row" role="radiogroup" aria-label="Budget">
+                <button type="button" class="chip" role="radio" aria-checked="false">Under $1k</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">$1k to $3k</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">$3k to $7k</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">$7k and up</button>
+                <button type="button" class="chip" role="radio" aria-checked="false">Not sure yet</button>
+              </div>
+            </fieldset>
+            <div>
+              <label for="message" class="field-label">About the project</label>
+              <textarea id="message" name="message" class="field-textarea" rows="5" placeholder="We sell handmade ceramics on Etsy and want our own site with better product photos..."></textarea>
+            </div>
+            <button type="submit" class="tech-btn tech-btn--primary form-submit" id="form-submit">
+              <span class="tech-btn__sweep" aria-hidden="true"></span>
+              <span class="tech-btn__shine" aria-hidden="true"></span>
+              <span class="tech-btn__dot" aria-hidden="true"></span>
+              Send inquiry
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-hairline" aria-hidden="true"></span>
+    <div class="container footer-inner">
+      <p class="footer-wordmark rv" data-rv>Voidframe Studio</p>
+      <div class="footer-row">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p class="footer-copy">Copyright 2026 Voidframe Studio. Project images are studio concepts.</p>
+          <a href="#top" class="to-top" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
